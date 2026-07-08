@@ -1,4 +1,4 @@
-<h1 align="center">Market Edge</h1>
+<h1 align="center">BUDD AI</h1>
 
 <p align="center">
   <b>Smart stock research, market insights, and financial data in one place.</b>
