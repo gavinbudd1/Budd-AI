@@ -306,6 +306,54 @@
     .theme-toggle .ico-moon { display: none; }
     html[data-theme="dark"] .theme-toggle .ico-sun { display: none; }
     html[data-theme="dark"] .theme-toggle .ico-moon { display: block; }
+
+    .foot-brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 1rem; color: var(--navy); }
+    .foot-brand img { height: 22px; width: auto; }
+    /* ===== Design pass v2 (shared with the report page) ===== */
+    :root {
+      --bg:        #F3F5F8;                    /* cool off-white page */
+      --bg-grad:   #E9EDF2;
+      --nav-bg:    rgba(255, 255, 255, 0.9);
+      --accent-ink:#3B7A12;                    /* darker green: passes contrast for small text */
+      --muted:     #556377;
+      --line:      rgba(18, 42, 68, 0.12);
+      --shadow:    rgba(18, 42, 68, 0.06);
+      --radius:    14px;
+    }
+    body { background: var(--bg); }
+    html[data-theme="dark"] body { background: var(--bg); }
+
+    /* ---- Navigation: one-line logo, hamburger on small screens ---- */
+    .logo { white-space: nowrap; }
+    .nav-burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--navy);
+      align-items: center; justify-content: center; cursor: pointer; }
+    @media (max-width: 860px) {
+      nav { padding: 12px 18px; position: sticky; }
+      .logo { font-size: 1.15rem; }
+      .logo img { height: 26px; }
+      .nav-burger { display: inline-flex; }
+      .nav-right { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px var(--shadow); padding: 8px 18px 16px; }
+      body.nav-open .nav-right { display: flex; }
+      .nav-right .nav-link { padding: 12px 4px; border-bottom: 1px solid var(--line-soft); font-size: 1rem; }
+      .nav-right .theme-toggle { margin-top: 12px; }
+      .nav-tag { display: none; }
+      main { padding: 28px 16px 40px; }
+    }
+
+    /* ---- Corporate footer ---- */
+    footer.corp { display: block; padding: 44px 40px 26px; background: var(--card); border-top: 1px solid var(--line); margin-top: 40px; }
+    footer.corp { text-align: left; font-family: var(--body); font-size: 0.85rem; color: var(--muted); }
+    footer.corp .corp-brand p, footer.corp .corp-fine { font-family: var(--body); }
+    .foot-brand img { height: 22px; width: auto; }
+    .corp-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+    .corp-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-top: 12px; max-width: 34ch; }
+    .corp-col h4 { font-family: var(--heading); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .corp-col a { display: block; color: var(--navy); text-decoration: none; font-family: var(--heading); font-weight: 500; font-size: 0.88rem; padding: 5px 0; }
+    .corp-col a:hover { color: var(--accent-ink); text-decoration: underline; }
+    .corp-fine { max-width: 1100px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px;
+      flex-wrap: wrap; color: var(--muted); font-size: 0.76rem; line-height: 1.55; }
+    @media (max-width: 860px) { .corp-grid { grid-template-columns: 1fr 1fr; } .corp-brand { grid-column: 1 / -1; } footer.corp { padding: 32px 20px 22px; } }
   </style>
 
   <style>
@@ -372,6 +420,62 @@
       border-top: 1px solid var(--line); padding: 26px 32px; text-align: center;
       font-family: var(--mono); font-size: 0.74rem; color: var(--muted);
     }
+
+    /* =====================================================================
+       Design v3 — "Cream & Navy": institutional, lower brightness.
+       Overrides the v2 tokens; layout from v2 is kept. See DESIGN.md.
+       ===================================================================== */
+    :root {
+      --bg:        #EFE7D6;                    /* cream page */
+      --bg-grad:   #EFE7D6;
+      --card:      #F8F3E8;                    /* light cream panels — not white */
+      --surface:   #F1EADB;                    /* inputs, chips, tracks */
+      --line:      rgba(18, 42, 68, 0.11);
+      --line-soft: rgba(18, 42, 68, 0.06);
+      --muted:     #586374;
+      --accent-ink:#3B7A12;
+      --shadow:    rgba(30, 30, 20, 0.07);
+      --nav-bg:    #122A44;
+    }
+    html:not([data-theme="dark"]) body { background: var(--bg); }
+
+    /* Navy masthead: nav + market tape read as one dark header band */
+    html:not([data-theme="dark"]) nav { background: #122A44; border-bottom: 1px solid rgba(255,255,255,0.06); box-shadow: none; backdrop-filter: none; }
+    html:not([data-theme="dark"]) nav .logo { color: #F4F1EA; }
+    html:not([data-theme="dark"]) nav .brand-mark-light { display: none; }
+    html:not([data-theme="dark"]) nav .brand-mark-dark { display: inline-block; }
+    html:not([data-theme="dark"]) nav .nav-link { color: #D9E2EC; }
+    html:not([data-theme="dark"]) nav .nav-link:hover { color: #9BE05C; }
+    html:not([data-theme="dark"]) nav .theme-toggle,
+    html:not([data-theme="dark"]) nav .nav-burger { background: transparent; color: #E9EEF5; border-color: rgba(233,238,245,0.25); }
+    html:not([data-theme="dark"]) nav .nav-tag { background: transparent; color: #B9C6D6; border-color: rgba(233,238,245,0.22); }
+    html:not([data-theme="dark"]) .tape { background: #0F2339; border-bottom: none; }
+    @media (max-width: 860px) {
+      html:not([data-theme="dark"]) .nav-right { background: #122A44; border-bottom-color: rgba(255,255,255,0.08); }
+      html:not([data-theme="dark"]) .nav-right .nav-link { border-bottom-color: rgba(255,255,255,0.08); }
+    }
+
+    /* Panels: paper on stone, hairline borders, almost no shadow */
+    #result .card, #result .report-head, .rsec-head { box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 1px 2px var(--shadow); }
+    #result .card.disclosure { background: transparent; }
+    .search { background: var(--card); }
+    .rsec-head:hover { background: #FBF7EE; }
+
+    /* Landing cards and companion-page panels follow the same paper tone */
+    .land-card { background: var(--card); }
+
+    /* Footer: deep navy to close the page like the masthead opens it */
+    html:not([data-theme="dark"]) footer.corp { background: #122A44; border-top: none; color: #B9C6D6; }
+    html:not([data-theme="dark"]) footer.corp .foot-brand { color: #F4F1EA; }
+    html:not([data-theme="dark"]) footer.corp .brand-mark-light { display: none; }
+    html:not([data-theme="dark"]) footer.corp .brand-mark-dark { display: inline-block; }
+    html:not([data-theme="dark"]) footer.corp .corp-brand p { color: #B9C6D6; }
+    html:not([data-theme="dark"]) footer.corp .corp-col h4 { color: #8FA0B4; }
+    html:not([data-theme="dark"]) footer.corp .corp-col a { color: #E3EAF2; }
+    html:not([data-theme="dark"]) footer.corp .corp-col a:hover { color: #9BE05C; }
+    html:not([data-theme="dark"]) footer.corp .corp-fine { color: #8FA0B4; border-top-color: rgba(255,255,255,0.1); }
+    /* Contents rail stays paper, not navy */
+    html:not([data-theme="dark"]) .toc, html:not([data-theme="dark"]) .toc-toggle { background: var(--card); }
   </style>
 </head>
 <body>
@@ -384,7 +488,11 @@
       <img class="brand-mark brand-mark-light" src="brand-light.png" alt="" />
       <img class="brand-mark brand-mark-dark" src="brand-dark.png" alt="" />
       Budd Research</a>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="nav-right">
+      <a class="nav-link" href="research.html">Research Papers</a>
       <a class="nav-link" href="index.html">← Back to research</a>
       <a class="nav-link" href="compare.html">Compare</a>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -429,15 +537,15 @@
     <section class="method" id="budd-score">
       <h2>The Budd Score</h2>
       <span class="tag">Proprietary composite</span>
-      <p>The Budd Score is a single 0–100 rating built from four equally-important pillars, each scored independently and then combined:</p>
+      <p>The Budd Score is a single 0–100 rating built around one investing style: <strong>growth at a reasonable price</strong>. It looks for companies that are undervalued, growing fast, and either already highly profitable or clearly moving toward profitability. Four pillars are scored independently and then combined:</p>
       <ul>
-        <li><strong>Profitability</strong> — margins (gross, operating, net), return on invested capital, and return on equity.</li>
-        <li><strong>Growth</strong> — multi-year revenue and EPS growth, plus free-cash-flow growth.</li>
-        <li><strong>Valuation</strong> — earnings and cash-flow multiples relative to the company's growth and its peers.</li>
-        <li><strong>Momentum</strong> — price trend, distance from highs, and relative strength.</li>
+        <li><strong>Valuation (40%)</strong> — upside to a standardized DCF; the growth today&#39;s price implies (reverse DCF) versus the growth the company has actually delivered; PEG; price-to-sales per point of revenue growth; free-cash-flow yield; and EV/EBITDA. When free-cash-flow margins are still thin, sales-based measures carry more of the weight, so early-stage growers aren&#39;t judged by cash flows that don&#39;t exist yet.</li>
+        <li><strong>Growth (25%)</strong> — 3-year and latest revenue growth, a bonus if growth is accelerating (normal slowing as a company matures is not penalized), EPS and free-cash-flow growth, and how consistently revenue has grown year to year.</li>
+        <li><strong>Profitability (30%)</strong> — scored on <em>whichever is stronger</em>: today&#39;s level (ROIC, operating, free-cash-flow, gross and net margins) or the trajectory (how fast operating and free-cash-flow margins are improving, how consistently, and how close the company is to breakeven), plus the Rule of 40 (revenue growth + FCF margin), which can lift the score but never drags down a mature, profitable business.</li>
+        <li><strong>Momentum (5%)</strong> — relative strength and trend, kept small as a timing input only.</li>
       </ul>
-      <p>Within each pillar, individual metrics are mapped onto a 0–100 scale using thresholds grounded in what strong versus weak looks like for that metric, then weighted by importance. A company scoring well needs to be good across several dimensions at once — not just cheap, or just fast-growing.</p>
-      <p class="why">Why a composite: no single metric tells you whether a business is worth owning. A high grower can be wildly overvalued; a cheap stock can be cheap for good reason. Forcing profitability, growth, valuation, and momentum into one view guards against falling in love with a single number.</p>
+      <p>Within each pillar, individual metrics are mapped onto a 0–100 scale using thresholds grounded in what strong versus weak looks like for that metric, then weighted by importance; missing metrics hand their weight to the rest of the pillar. Below the grade, a <strong>strategy-fit checklist</strong> shows whether the company passes each of the three tests: undervalued; growth (15%+, or 5%+ for a mature, highly profitable compounder); and profitable or getting there and the evidence behind each one.</p>
+      <p class="why">Why this design: a high grower can be wildly overvalued, and a cheap stock can be cheap for good reason. Requiring value, growth and a credible profit path at the same time filters for the names where all three line up, and judging profitability on trajectory as well as level keeps young, fast-improving businesses in the running.</p>
     </section>
 
     <section class="method" id="dcf">
@@ -446,6 +554,7 @@
       <p>A discounted cash flow model estimates what a company is worth today based on the cash it will generate in the future. The starting point is free cash flow per share; that cash is projected forward for ten years, a terminal value captures everything beyond, and all of it is discounted back to today at a required rate of return.</p>
       <div class="formula">Fair value = Σ (FCF × (1+g)ᵗ) / (1+r)ᵗ  +  terminal value / (1+r)¹⁰<br>where g = growth rate, r = discount rate, t = year (1–10)</div>
       <p>Rather than produce a single fragile number, this model runs <strong>5,000 simulations</strong>, randomly varying the growth and discount rates around your inputs on each run. The result is a distribution of fair values, reported as a bear / base / bull range (the 10th, 50th, and 90th percentiles).</p>
+      <p><strong>Calibrated starting assumptions.</strong> The inputs aren't generic defaults. They're set for each company: <em>starting cash flow</em> is the trailing figure, normalized to the 3-year median free-cash-flow margin if the latest year looks unusual; <em>stage-1 growth</em> blends recent and multi-year revenue growth, tapers it because fast growth slows, then adjusts for the free-cash-flow margin trend and for buybacks or dilution; the <em>discount rate</em> is the company's WACC, plus a point for small caps and a point for unprofitable companies, kept between 7% and 14%; <em>terminal growth</em> is 2.5% (2.0% for barely-growing businesses), always at least 4.5 points below the discount rate; and the <em>uncertainty</em> band widens for faster growers and more volatile stocks. A "reality check" compares the result with today's price and the growth the price implies. The model is never tuned to match the price; any change you make overrides the calibrated value, and one click resets it.</p>
       <p class="why">Why Monte Carlo: a DCF is only as good as its assumptions, and small changes in growth or discount rate swing the answer enormously. Simulating thousands of scenarios shows the <em>range</em> of reasonable values and how sensitive the conclusion is — which is more honest than a single false-precision figure.</p>
     </section>
 
@@ -460,14 +569,16 @@
     <section class="method" id="football">
       <h2>Valuation football field</h2>
       <span class="tag">Valuation summary</span>
-      <p>The football field chart shows fair-value-per-share ranges from several independent methods side by side, with the current price drawn as a vertical line across them. The methods:</p>
+      <p>The football field chart shows fair-value-per-share ranges from several independent methods side by side, with the current price drawn as a solid line and the blended fair value as a dashed line. The methods:</p>
       <ul>
-        <li><strong>52-week trading range</strong> — where the market has actually priced the stock over the past year.</li>
-        <li><strong>Peer P/E comps</strong> — the company's implied earnings valued at the low-to-high P/E multiples of its peer group.</li>
-        <li><strong>EV/EBITDA comps</strong> — peer enterprise-value multiples applied to the company's EBITDA, then bridged to equity value per share using net debt and share count.</li>
-        <li><strong>DCF (bear–bull)</strong> — the discounted cash flow range, discounted at the stock's own CAPM cost of equity and centered on the reverse-DCF market-implied growth.</li>
+        <li><strong>52-week trading range</strong> — the actual low and high closes of the past year. Shown for reference only; it is not a valuation and is not part of the blend.</li>
+        <li><strong>DCF</strong> — your DCF model: the base case is marked and the bar spans its Monte Carlo 10th–90th percentile.</li>
+        <li><strong>Peer P/E</strong> — trailing EPS valued at the middle half (25th–75th percentile) of peer P/E multiples, median marked, extreme outliers removed.</li>
+        <li><strong>Peer EV/EBITDA</strong> — the middle half of peer EV/EBITDA multiples applied to the company&#39;s EBITDA, then bridged to equity value per share using net debt and share count.</li>
+        <li><strong>Peer P/S</strong> — the middle half of peer price-to-sales multiples applied to sales per share; the comp that still works for companies not yet profitable.</li>
       </ul>
-      <p>Where the price sits relative to the bars is the quick read: below most of them suggests the market is cautious; above them suggests optimism is already priced in.</p>
+      <p>The <strong>blended fair value</strong> weights the method midpoints (DCF 40%, P/E 20%, EV/EBITDA 20%, P/S 10%), re-weighting when a method is unavailable and leaning less on the DCF when free-cash-flow margins are thin. A confidence rating reflects how closely the methods agree, and a validation table lists every input and flags weak spots — too few peers, wide disagreement, outlier methods, or a DCF dominated by terminal value.</p>
+      <p><strong>Peer groups.</strong> Peers come first from curated business groups (for example, CrowdStrike is compared with Palo Alto Networks, Fortinet, Cloudflare and Zscaler rather than broad software giants), choosing the members closest in market cap. Companies outside those groups fall back to the data provider&#39;s industry list, re-ranked by size. You can set your own peer list for any ticker, and it flows through every comparison.</p>
       <p class="why">Why a football field: it's the standard way valuation is summarized in practice because triangulating several independent methods is far more robust than relying on any one. Convergence builds confidence; divergence flags where the methods — and the assumptions behind them — disagree.</p>
     </section>
 
@@ -529,8 +640,39 @@
     </div>
   </main>
 
-  <footer>
-    Budd Research · Independent equity research · Not investment advice
+  <footer class="corp">
+    <div class="corp-grid">
+      <div class="corp-brand">
+        <div class="foot-brand">
+          <img class="brand-mark brand-mark-light" src="brand-light.png" alt="" />
+          <img class="brand-mark brand-mark-dark" src="brand-dark.png" alt="" />
+          <span>Budd Research</span>
+        </div>
+        <p>Independent equity research built on primary sources — SEC filings, live market data and transparent models.</p>
+      </div>
+      <div class="corp-col">
+        <h4>Research</h4>
+        <a href="index.html">Company reports</a>
+        <a href="research.html">Research papers</a>
+        <a href="compare.html">Compare companies</a>
+        <a href="journal.html">Journal</a>
+      </div>
+      <div class="corp-col">
+        <h4>Methodology</h4>
+        <a href="methodology.html#budd-score">The Budd Score</a>
+        <a href="methodology.html">Valuation models</a>
+        <a href="methodology.html">Data sources</a>
+      </div>
+      <div class="corp-col">
+        <h4>About</h4>
+        <a href="about.html">Meet the Maker</a>
+        <a href="mailto:gbudd@purdue.edu">Contact</a>
+      </div>
+    </div>
+    <div class="corp-fine">
+      <span>© 2026 Budd Research · Market data: Finnhub, Twelve Data, Cboe, Wikipedia &amp; SEC EDGAR · Prices may be delayed.</span>
+      <span>For educational purposes only — not investment advice.</span>
+    </div>
   </footer>
 
   <script>
@@ -543,6 +685,9 @@
         else { document.documentElement.setAttribute("data-theme", "dark"); localStorage.setItem("budd-theme", "dark"); }
       });
     })();
+  </script>
+<script>
+  (function(){var b=document.getElementById("nav-burger");if(!b)return;b.addEventListener("click",function(){var o=document.body.classList.toggle("nav-open");b.setAttribute("aria-expanded",String(o));});})();
   </script>
 </body>
 </html>
